@@ -1,0 +1,208 @@
+@import 'tailwindcss';
+
+/* --------------------------------------------------------------------------
+ * Font self-hosted (offline, tanpa permintaan jaringan) — mengikuti khas
+ * FreeBuff: Outfit untuk judul/tampilan dan DM Mono untuk pengenal monospace.
+ * Outfit didistribusikan sebagai font variabel (400–700).
+ * ------------------------------------------------------------------------*/
+@font-face {
+  font-family: 'Outfit';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('./assets/fonts/Outfit-400-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'DM Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('./assets/fonts/DMMono-400-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'DM Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('./assets/fonts/DMMono-500-normal.woff2') format('woff2');
+}
+
+/* --------------------------------------------------------------------------
+ * Token merek "Kertas Kerja".
+ * Alasan tiap warna, hasil ukur kontras, dan aturan pemakaiannya ada di
+ * DESIGN.md. Jangan menambah warna merek di luar daftar ini (R-29).
+ * ------------------------------------------------------------------------*/
+@theme {
+  /* Netral permukaan (gaya FreeBuff, tema terang) */
+  --color-meja: #f5f5f7;
+  --color-kertas: #edeff1;
+  --color-field: #ffffff;
+  --color-tinta: #2c2c33;
+  --color-tinta-lemah: #83838d;
+  --color-garis: #d9dbe0;
+  --color-garis-kuat: #c6c9cf;
+
+  /* Brand hijau FreeBuff + aksen fokus */
+  --color-tinta-biru: #6da34d;
+  --color-kuningan: #578c32;
+  --color-kuningan-tua: #406c25;
+  --color-kuningan-muda: #cfe2c2;
+
+  /* Status FreeBuff */
+  --color-aman: #507e35;
+  --color-aman-lembut: #e7efe1;
+  --color-awas: #d98b0a;
+  --color-awas-lembut: #fdf1dd;
+  --color-bahaya: #cf4646;
+  --color-bahaya-lembut: #fae2e2;
+
+  /* Tipografi: self-hosted (Outfit untuk judul, DM Mono untuk pengenal);
+     sans UI memakai sistem dengan fallback mirip Google Sans */
+  --font-judul: 'Outfit', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-sans:
+    ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: 'DM Mono', ui-monospace, 'Cascadia Mono', Consolas, 'SF Mono', Menlo, monospace;
+
+  /* Bentuk: radius kontrol 12px, kartu 16px */
+  --radius-tombol: 12px;
+  --radius-kartu: 16px;
+
+  /* Elevasi */
+  --shadow-kartu:
+    0 1px 2px rgb(44 44 51 / 0.04),
+    0 4px 12px rgb(44 44 51 / 0.08);
+  --shadow-naik: 0 20px 48px -16px rgb(44 44 51 / 0.28);
+}
+
+/* --------------------------------------------------------------------------
+ * Tema gelap. Mengubah nilai variabel warna, sehingga semua utilitas token
+ * (bg-meja, bg-kertas, text-tinta, dst.) ikut berbalik tanpa edit komponen.
+ * ------------------------------------------------------------------------*/
+html.dark {
+  --color-meja: #101114;
+  --color-kertas: #181b20;
+  --color-field: #20242b;
+  --color-tinta: #e6e8eb;
+  --color-tinta-lemah: #969da8;
+  --color-garis: #2a2f36;
+  --color-garis-kuat: #3c434c;
+
+  --color-tinta-biru: #82b56b;
+  --color-kuningan: #96c882;
+  --color-kuningan-tua: #b0d89e;
+  --color-kuningan-muda: #2b3828;
+
+  --color-aman: #7cc98a;
+  --color-aman-lembut: #1d2b21;
+  --color-awas: #e0a83c;
+  --color-awas-lembut: #332a16;
+  --color-bahaya: #ef8a8a;
+  --color-bahaya-lembut: #351d1d;
+
+  --shadow-kartu:
+    0 1px 2px rgb(0 0 0 / 0.5),
+    0 4px 12px rgb(0 0 0 / 0.4);
+  --shadow-naik: 0 20px 48px -16px rgb(0 0 0 / 0.6);
+}
+
+@layer base {
+  html {
+    font-size: 15px; /* skala lebih ringkas agar konten muat tanpa scroll berlebih */
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-meja);
+    color: var(--color-tinta);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Judul memakai serif dokumen supaya terasa seperti lembar kerja resmi. */
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-judul);
+    letter-spacing: -0.01em;
+  }
+
+  /* Angka rupiah dan kolom tabel harus rata satu sama lain agar bisa dipindai. */
+  table,
+  .angka {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* R-39: setiap kontrol yang bisa dipakai menunjukkan bahwa ia bisa dipakai. */
+  a[href],
+  button:not(:disabled),
+  summary,
+  select:not(:disabled),
+  label[for],
+  input[type='checkbox']:not(:disabled),
+  input[type='radio']:not(:disabled),
+  [role='button']:not([aria-disabled='true']),
+  [role='tab'] {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  input:disabled,
+  select:disabled,
+  textarea:disabled,
+  [aria-disabled='true'] {
+    cursor: not-allowed;
+  }
+
+  /* R-32: fokus selalu terlihat; aksen kuningan dipakai tepat di titik ini. */
+  :focus-visible {
+    outline: 2px solid var(--color-kuningan);
+    outline-offset: 1px;
+  }
+
+  ::selection {
+    background-color: var(--color-kuningan-muda);
+    color: var(--color-tinta);
+  }
+}
+
+/* R-39: pengguna yang meminta gerakan minimal harus mendapatkannya. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Cetak: kertas kerja keluar sebagai lembar A4, bukan tangkapan layar. */
+@media print {
+  @page {
+    size: A4;
+    margin: 14mm;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: var(--color-tinta) !important;
+    font-size: 11px;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  .print-card {
+    box-shadow: none !important;
+    border: 1px solid var(--color-garis-kuat) !important;
+    break-inside: avoid;
+  }
+}

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" role="img" aria-label="Kertas Kerja">
+  <rect x="0.5" y="0.5" width="23" height="23" rx="3" fill="#1b3a5c" stroke="#8a6a24" />
+  <path d="M7 5h6.5L18 9.5V19H7z" fill="#faf7f0" />
+  <path d="M13.5 5 18 9.5h-4.5z" fill="#8a6a24" />
+  <path d="M9.5 12.5h6M9.5 15.5h4" stroke="#1b3a5c" stroke-width="1.2" />
+</svg>
